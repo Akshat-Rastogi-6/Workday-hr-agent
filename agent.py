@@ -3,17 +3,28 @@ import sys
 import asyncio
 import json
 import argparse
+import random
+import logging
 
 from google import genai
+from google.genai import errors
 from dotenv import load_dotenv
 from pathlib import Path
 
+import httpx
 from mcp import Client, StdioServerParameters
+
+
+MAX_RETRIES = 3
+BASE_DELAY, MAX_DELAY = 1.0, 8.0
+RETRYABLE_STATUS = {408, 429, 500, 502, 503, 504}
+NETWORK_ERRORS = (httpx.ConnectError, httpx.TimeoutException)
 
 
 HERE = Path(__file__).parent
 load_dotenv(HERE / ".env")
 
+MAX_STEPS = 6
 MODEL = "gemini-3.5-flash-lite" 
 
 
@@ -35,7 +46,8 @@ Rules:
 
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY")) #reads GEMINI_API_KEY from environment
 
-MAX_STEPS = 6
+log = logging.getLogger("hr-agent")
+
 
 
 
@@ -78,6 +90,26 @@ def to_gemini(tool) -> dict:
         "parameters": clean_schema(tool.input_schema),
     }
 
+def _backoff(attempt: int) -> float:
+    return min(MAX_DELAY, BASE_DELAY * 2 ** attempt) + random.uniform(0, 0.5)
+
+async def create_with_retry(**kwargs):
+    for attempt in range(MAX_RETRIES + 1):
+        try:
+            return await client.aio.interactions.create(**kwargs)
+        except errors.APIError as e:
+            if e.code not in RETRYABLE_STATUS or attempt == MAX_RETRIES:
+                raise
+            reason = f"HTTP {e.code}"
+        except NETWORK_ERRORS as e:
+            if attempt == MAX_RETRIES:
+                raise
+            reason = type(e).__name__
+        delay = _backoff(attempt)
+        log.warning("gemini %s, retry %d/%d in %.1fs", reason, attempt + 1, MAX_RETRIES, delay)
+        await asyncio.sleep(delay)
+        
+
 async def call_mcp_tool(mcp_client, name: str, arguments: dict) -> str:
     result = await mcp_client.call_tool(name, arguments)
     text = "\n".join(c.text for c in result.content if c.type == "text")
@@ -96,13 +128,21 @@ async def run_turn(mcp_client, tool_declarations, question: str, previous_intera
     if previous_interaction_id:
         kwargs["previous_interaction_id"] = previous_interaction_id
 
-    interaction = client.interactions.create(
-        model=MODEL,
-        input=question,
-        tools=tool_declarations,
-        system_instruction=SYSTEM_INSTRUCTION,
-        **kwargs,
-    )
+    kwargs["system_instruction"] = SYSTEM_INSTRUCTION
+    kwargs["tools"] = tool_declarations
+    kwargs["input"] = question
+    kwargs["model"] = MODEL
+
+    interaction = await create_with_retry(**kwargs)
+
+    # interaction = client.interactions.create(
+    #     model=MODEL,
+    #     input=question,
+    #     tools=tool_declarations,
+    #     system_instruction=SYSTEM_INSTRUCTION,
+    #     **kwargs,
+    # )
+
     all_calls = []
     for step in range(MAX_STEPS):
         if verbose: print("STEP TYPES RETURNED:", [s.type for s in interaction.steps])
@@ -125,13 +165,19 @@ async def run_turn(mcp_client, tool_declarations, question: str, previous_intera
                 }
             )
 
-        interaction = client.interactions.create(
-            model=MODEL,
-            input=results,
-            tools=tool_declarations,
-            previous_interaction_id=interaction.id,
-            system_instruction=SYSTEM_INSTRUCTION,
-        )
+        kwargs["input"] = results
+        kwargs["previous_interaction_id"] = interaction.id
+
+        interaction = await create_with_retry(**kwargs)
+    
+
+        # interaction = client.interactions.create(
+        #     model=MODEL,
+        #     input=results,
+        #     tools=tool_declarations,
+        #     previous_interaction_id=interaction.id,
+        #     system_instruction=SYSTEM_INSTRUCTION,
+        # )
 
     stopped = any(s.type == "function_call" for s in interaction.steps)
     if verbose:
@@ -167,7 +213,12 @@ async def main():
             question = input("You: ")
             if question.strip().lower() in ("exit", "quit"):
                 break
-            result = await run_turn(mcp_client, tool_declarations, question, previous_id)
+            try:
+                result = await run_turn(mcp_client, tool_declarations, question, previous_id)
+            except (errors.APIError, *NETWORK_ERRORS) as e:
+                log.error("turn failed after retries: %s", e)
+                print("Agent: The model service isn't responding right now. Please ask again in a moment.")
+                continue                      # previous_id untouched, so the conversation survives
             previous_id = None if result["stopped"] else result["interaction_id"]
 
 
