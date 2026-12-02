@@ -1,0 +1,7 @@
+{
+  "ticket_id": "INC-03",
+  "requester": "Finance ops (finops@northwind.example)",
+  "description": "Cost centre values are wrong in the finance feed. They look like department names.",
+  "created": "2026-12-02T10:00:00+05:30",
+  "integration": "Finance Worker Feed"
+}

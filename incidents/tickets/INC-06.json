@@ -1,0 +1,7 @@
+{
+  "ticket_id": "INC-06",
+  "requester": "Pension admin (pensions@northwind.example)",
+  "description": "Pension integration ran but sent zero records.",
+  "created": "2026-12-02T11:15:00+05:30",
+  "integration": "Pension Provider Outbound"
+}

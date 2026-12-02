@@ -1,0 +1,7 @@
+{
+  "ticket_id": "INC-01",
+  "requester": "Payroll team (payroll@northwind.example)",
+  "description": "New hire payroll sync failed last night. Please check, the new joiners must be paid this month.",
+  "created": "2026-12-02T09:05:00+05:30",
+  "integration": "Payroll New Hire Outbound"
+}

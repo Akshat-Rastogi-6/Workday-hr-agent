@@ -5,6 +5,7 @@ import json
 import argparse
 import random
 import logging
+import time
 
 from google import genai
 from google.genai import errors
@@ -115,69 +116,105 @@ async def call_mcp_tool(mcp_client, name: str, arguments: dict) -> str:
     text = "\n".join(c.text for c in result.content if c.type == "text")
     return json.dumps({"error": text}) if result.is_error else text
 
-async def run_turn(mcp_client, tool_declarations, question: str, previous_interaction_id: str | None = None, verbose: bool = True):
+async def run_turn(mcp_client, tool_declarations, question, previous_interaction_id: str | None = None,
+                   verbose: bool = True, *, system_instruction: str = SYSTEM_INSTRUCTION,
+                   local_tools: dict | None = None, max_steps: int = MAX_STEPS,
+                   max_tool_calls: int | None = None, on_tool_call=None):
     """
     Run a single turn of the conversation.
+
+    Used as-is by the HR chat and its evals. Incident mode (triage.py) uses the optional hooks:
+        system_instruction: a different system prompt
+        local_tools: {name: async fn(arguments) -> (output_text, end_turn)} run here, not over MCP.
+                     If any returns end_turn=True, the turn ends after that step (no extra model call).
+        max_steps: cap on tool rounds
+        max_tool_calls: cap on total tool calls; exceeding it ends the turn with status "budget_exceeded"
+        on_tool_call: fn(step, name, arguments, output, ms) called for every tool call (audit log)
+
     Returns a dict with:
         answer: the final text answer, or None if the model stopped without answering
         calls: a list of all the function calls made during this turn
         stopped: True if the model stopped without answering, False otherwise
         interaction_id: the ID of the interaction for continuing the conversation
+        status: "answered" | "ended_by_tool" | "stopped" | "budget_exceeded"
+        model_calls: how many model calls the turn made
     """
-    kwargs = {}
+    local_tools = local_tools or {}
+    kwargs = {
+        "model": MODEL,
+        "system_instruction": system_instruction,
+        "tools": tool_declarations,
+        "input": question,
+    }
     if previous_interaction_id:
         kwargs["previous_interaction_id"] = previous_interaction_id
 
-    kwargs["system_instruction"] = SYSTEM_INSTRUCTION
-    kwargs["tools"] = tool_declarations
-    kwargs["input"] = question
-    kwargs["model"] = MODEL
-
     interaction = await create_with_retry(**kwargs)
-
+    model_calls = 1
     all_calls = []
-    for step in range(MAX_STEPS):
+    status = "stopped"
+
+    async def run_call(call):
+        started = time.perf_counter()
+        if call.name in local_tools:
+            output, end_turn = await local_tools[call.name](call.arguments)
+        else:
+            output, end_turn = await call_mcp_tool(mcp_client, call.name, call.arguments), False
+        return output, end_turn, round((time.perf_counter() - started) * 1000)
+
+    for step in range(max_steps):
         if verbose: print("STEP TYPES RETURNED:", [s.type for s in interaction.steps])
 
         calls = [s for s in interaction.steps if s.type == "function_call"]
         if not calls:
+            status = "answered"
             break                                   # the model has answered
+        if max_tool_calls is not None and len(all_calls) + len(calls) > max_tool_calls:
+            status = "budget_exceeded"
+            break
 
-        coroutines = [
-            call_mcp_tool(mcp_client, call.name, call.arguments) 
-            for call in calls
-        ]
+        outcomes = await asyncio.gather(*(run_call(call) for call in calls))   # parallel, order kept
 
-        raw_results = await asyncio.gather(*coroutines)
-        results = []
-
-        for call, result in zip(calls, raw_results, strict=True):
+        function_results, end_turn = [], False
+        for call, (output, ends, ms) in zip(calls, outcomes, strict=True):
             if verbose:
-                print(f"[{step + 1}] {call.name}({call.arguments}) -> {result[:150]}")
-            
+                print(f"[{step + 1}] {call.name}({call.arguments}) -> {output[:150]}")
+            if on_tool_call:
+                on_tool_call(step + 1, call.name, call.arguments, output, ms)
             all_calls.append({"name": call.name, "arguments": call.arguments})
-            results.append(
+            function_results.append(
                 {
                     "type": "function_result",
                     "name": call.name,
                     "call_id": call.id,
-                    "result": [{"type": "text", "text": result}],
+                    "result": [{"type": "text", "text": output}],
                 }
             )
+            end_turn = end_turn or ends
 
-        kwargs["input"] = results
+        if end_turn:
+            status = "ended_by_tool"
+            break
+
+        kwargs["input"] = function_results
         kwargs["previous_interaction_id"] = interaction.id
-
         interaction = await create_with_retry(**kwargs)
+        model_calls += 1
 
-    stopped = any(s.type == "function_call" for s in interaction.steps)
+    else:                                           # loop ran out: did the last model call answer?
+        if not any(s.type == "function_call" for s in interaction.steps):
+            status = "answered"
+
+    stopped = status in ("stopped", "budget_exceeded")
     if verbose:
-        print("STOPPED..." if stopped else f"ANSWER: {interaction.output_text}")
+        print("STOPPED..." if stopped else (f"ANSWER: {interaction.output_text}" if status == "answered" else ""))
     return {
-        "answer": None if stopped else interaction.output_text,
+        "answer": interaction.output_text if status == "answered" else None,
         "calls": all_calls,
         "stopped": stopped,
         "interaction_id": interaction.id,
+        "status": status,
+        "model_calls": model_calls,
     }
 
 async def main():

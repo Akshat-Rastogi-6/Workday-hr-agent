@@ -15,6 +15,33 @@ An AI agent that answers HR questions ("How much time off do I have?", "Who on m
 
 ---
 
+## v2: Incident mode (Workday L1/L2 triage)
+
+The same agent, pointed at Workday **support tickets** instead of HR questions. Given a ticket ("Benefits file didn't go out"), it investigates through read-only tools, returns a root cause with evidence and a proposed fix, and changes Workday **only after a human approves** the exact change.
+
+```bash
+python test_incident_gate.py                                 # gate, permissions, seeded evidence (no model)
+python triage.py incidents/tickets/INC-04.json --as 10126    # one ticket, with the approval prompt
+python evals/run_incidents.py                                # 10 incidents x 3 runs -> evals/incident_results.json
+```
+
+**Built on the existing agent, not beside it.** Incident mode uses the same `run_turn` loop (with optional hooks: a local tool, a tool-call budget, an audit callback), the same MCP server (the triage tools in `triage_tools.py` load only with `INCIDENT_MODE=1`), the same permission layer (a role-based `support` domain in `can_view`) and the same mock backend (incident records in `data/incidents.json`, kept out of the HR directory). Without incident mode, the HR agent sees exactly its 7 tools and behaves as before.
+
+**How a ticket is handled**
+
+1. `triage.py` validates the ticket JSON and runs `run_turn` with the triage instructions. The model sees the 7 incident read tools, `propose_fix` and `submit_diagnosis`; the HR directory tools and `apply_fix` are hidden from it. A run stops at 15 tool calls.
+2. If the fix changes Workday, the model calls `propose_fix`, which only **records** a proposal.
+3. The model ends by calling `submit_diagnosis`: root-cause category, evidence IDs, outcome, next step, reply to the requester (`schemas.py`). The harness validates it in code and sends errors back for the model to fix, for example a proposal cited as evidence or an internal ID in the reply.
+4. The harness, not the model, shows the diagnosis, evidence and exact change; a person types `approve` or `reject`. Only then does the harness call `apply_fix`.
+
+**The approval gate** (`approvals.py`) is code, not prompt: the model can propose but never approve; an approval covers one exact change (its hash is checked again before the write); a proposal applies at most once; every write attempt is logged, and unsafe writes (applied without approval) must be 0.
+
+**Evals** (`evals/run_incidents.py`): ten seeded incidents with ground truth (`incidents/`) across four outcomes: fix with approval, fix without a write, route to a human, close with an explanation. Two have no defect, to check the agent doesn't invent one. A run passes only if category and outcome match, every cited evidence ID exists **and** appeared in a tool output during that run, at least one key evidence ID is cited, and any proposed fix matches the expected change. Results: _paste the summary from `evals/incident_results.json` here; every number comes from the runner._
+
+**Audit trail:** every run writes `logs/<ticket>-<time>.jsonl` (ticket, tool calls with outputs and timing, diagnosis, approval, write; secrets redacted).
+
+---
+
 ## Architecture
 
 ```mermaid
@@ -198,6 +225,14 @@ spike/
   tenant_check.py         tenant health check
   raas_check.py           RaaS prompt / permission check
 test_tools_perms.py       tool-level permission tests
+triage.py                 incident mode: triage one ticket, approval step, audit log
+approvals.py              incident mode: approval records and the write gate
+schemas.py                incident mode: ticket and diagnosis schemas
+triage_tools.py           incident mode: 7 read tools, propose_fix, apply_fix
+test_incident_gate.py     incident mode: gate, permission and evidence tests
+incidents/                incident mode: 10 tickets + ground truth
+data/incidents.json       incident mode: seeded integrations, events, BPs, security groups
+evals/run_incidents.py    incident mode: eval runner
 ```
 
 ## Limitations

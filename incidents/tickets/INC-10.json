@@ -1,0 +1,7 @@
+{
+  "ticket_id": "INC-10",
+  "requester": "Rahul Verma (rahul.verma@northwind.example)",
+  "description": "My time-off balance looks wrong, I should have more vacation days.",
+  "created": "2026-12-02T13:00:00+05:30",
+  "worker": "Rahul Verma"
+}
