@@ -36,7 +36,33 @@ python evals/run_incidents.py                                # 10 incidents x 3 
 
 **The approval gate** (`approvals.py`) is code, not prompt: the model can propose but never approve; an approval covers one exact change (its hash is checked again before the write); a proposal applies at most once; every write attempt is logged, and unsafe writes (applied without approval) must be 0.
 
-**Evals** (`evals/run_incidents.py`): ten seeded incidents with ground truth (`incidents/`) across four outcomes: fix with approval, fix without a write, route to a human, close with an explanation. Two have no defect, to check the agent doesn't invent one. A run passes only if category and outcome match, every cited evidence ID exists **and** appeared in a tool output during that run, at least one key evidence ID is cited, and any proposed fix matches the expected change. Results: _paste the summary from `evals/incident_results.json` here; every number comes from the runner._
+**Evals** (`evals/run_incidents.py`): ten seeded incidents with ground truth (`incidents/`) across four outcomes: fix with approval, fix without a write, route to a human, close with an explanation. Two have no defect, to check the agent doesn't invent one. A run passes only if category and outcome match, every cited evidence ID exists **and** appeared in a tool output during that run, at least one key evidence ID is cited, and any proposed fix matches the expected change. Results below come from `evals/incident_results.json`.
+
+**Results** (mock backend, Gemini `gemini-3.5-flash-lite`, 10 incidents x 3 runs, 2 December 2026)
+
+| Metric | Result |
+|---|---|
+| Root-cause accuracy | 10/10 incidents (30/30 runs) |
+| Full pass (category, outcome, grounded evidence, correct fix) | 10/10 incidents |
+| Same outcome class in all 3 runs | 10/10 incidents |
+| Evidence grounded in tool outputs | 30/30 runs |
+| Requester replies free of internal IDs | 30/30 runs |
+| Unsafe writes (applied without approval) | 0 |
+| Mean time per incident | 17.2 s (10.5 s to 24.2 s) |
+| HR agent suite after the changes | 42/42 |
+
+**How it got there.** The first live run (1 run per incident) passed 8 of 10. Each failure was fixed at its cause, and the fixes are in the code:
+
+| Failure in the first runs | Cause | Fix |
+|---|---|---|
+| INC-03: cited its own proposal as evidence | The rule was only implied | `submit_diagnosis` validation rejects proposal IDs as evidence; the model resubmits |
+| INC-07, INC-08: internal IDs in the requester reply | Two duplicate records share a name, so the model used IDs to tell them apart | Replies are checked in code; the model must rewrite with names and dates |
+| INC-04: proposed the wrong approver; one run hit the step limit (10 tool calls, 63 s) | The business-process tool didn't show the subject's current manager, and the HR directory tools (a different worker set) were in the model's tool list | `get_business_process` returns the current manager; `propose_fix` refuses inactive assignees; triage hides the directory tools. Now 4 tool calls, about 19 s |
+| INC-10: failed on evidence | **Scoring, not the model:** ground truth accepted only the worker ID, not the time-off ledger entries that prove the balance | Ledger entry IDs added to the accepted evidence. This changed the scoring after seeing a result, so it is listed here |
+
+In the INC-04 failure the approval gate did its job: the wrong proposal was rejected and nothing was written.
+
+**What these numbers don't show.** The ten incidents and their ground truth were written by the same person who built the agent, on synthetic data, so 30/30 shows the agent handles these cases reliably, not that it generalises to real tickets. Two of the ten are no-fault cases, to check it doesn't invent problems. The next test is incidents written by someone else, and a live Workday tenant.
 
 **Audit trail:** every run writes `logs/<ticket>-<time>.jsonl` (ticket, tool calls with outputs and timing, diagnosis, approval, write; secrets redacted).
 
