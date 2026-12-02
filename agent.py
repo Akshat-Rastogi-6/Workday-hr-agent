@@ -135,14 +135,6 @@ async def run_turn(mcp_client, tool_declarations, question: str, previous_intera
 
     interaction = await create_with_retry(**kwargs)
 
-    # interaction = client.interactions.create(
-    #     model=MODEL,
-    #     input=question,
-    #     tools=tool_declarations,
-    #     system_instruction=SYSTEM_INSTRUCTION,
-    #     **kwargs,
-    # )
-
     all_calls = []
     for step in range(MAX_STEPS):
         if verbose: print("STEP TYPES RETURNED:", [s.type for s in interaction.steps])
@@ -151,10 +143,18 @@ async def run_turn(mcp_client, tool_declarations, question: str, previous_intera
         if not calls:
             break                                   # the model has answered
 
+        coroutines = [
+            call_mcp_tool(mcp_client, call.name, call.arguments) 
+            for call in calls
+        ]
+
+        raw_results = await asyncio.gather(*coroutines)
         results = []
-        for call in calls:
-            result = await call_mcp_tool(mcp_client, call.name, call.arguments)
-            if verbose: print(f"[{step + 1}] {call.name}({call.arguments}) -> {result[:150]}")
+
+        for call, result in zip(calls, raw_results, strict=True):
+            if verbose:
+                print(f"[{step + 1}] {call.name}({call.arguments}) -> {result[:150]}")
+            
             all_calls.append({"name": call.name, "arguments": call.arguments})
             results.append(
                 {
@@ -169,15 +169,6 @@ async def run_turn(mcp_client, tool_declarations, question: str, previous_intera
         kwargs["previous_interaction_id"] = interaction.id
 
         interaction = await create_with_retry(**kwargs)
-    
-
-        # interaction = client.interactions.create(
-        #     model=MODEL,
-        #     input=results,
-        #     tools=tool_declarations,
-        #     previous_interaction_id=interaction.id,
-        #     system_instruction=SYSTEM_INSTRUCTION,
-        # )
 
     stopped = any(s.type == "function_call" for s in interaction.steps)
     if verbose:
