@@ -1,0 +1,623 @@
+{
+  "note": "Seeded incident data for incident mode (INC-01..INC-10). Synthetic.",
+  "workers": [
+    {
+      "workerId": "30001",
+      "name": "Ananya Iyer",
+      "status": "Active",
+      "hireDate": "2026-11-30",
+      "terminationDate": null,
+      "title": "Data Analyst",
+      "department": "Finance",
+      "costCenter": "CC-3200",
+      "email": "ananya.iyer@northwind.example",
+      "birthDate": "1998-07-14",
+      "requiredFields": {
+        "National ID": false,
+        "Bank Account": true,
+        "Tax Code": true
+      },
+      "userAccount": "active"
+    },
+    {
+      "workerId": "30002",
+      "name": "Marcus Lee",
+      "status": "Terminated",
+      "hireDate": "2021-03-01",
+      "terminationDate": "2026-11-15",
+      "title": "Account Executive",
+      "department": "Sales",
+      "costCenter": "CC-5100",
+      "email": "marcus.lee@northwind.example",
+      "birthDate": "1990-02-02",
+      "requiredFields": {
+        "National ID": true,
+        "Bank Account": true,
+        "Tax Code": true
+      },
+      "userAccount": "disabled"
+    },
+    {
+      "workerId": "30003",
+      "name": "Olivia Brandt",
+      "status": "Active",
+      "hireDate": "2019-06-10",
+      "terminationDate": null,
+      "title": "Software Engineer",
+      "department": "Engineering",
+      "costCenter": "CC-4100",
+      "email": "olivia.brandt@northwind.example",
+      "birthDate": "1993-09-21",
+      "requiredFields": {
+        "National ID": true,
+        "Bank Account": true,
+        "Tax Code": true
+      },
+      "userAccount": "active"
+    },
+    {
+      "workerId": "30004",
+      "name": "Priya Sharma",
+      "status": "Active",
+      "hireDate": "2020-01-13",
+      "terminationDate": null,
+      "title": "Support Specialist",
+      "department": "Customer Support",
+      "costCenter": "CC-6100",
+      "email": "priya.sharma@northwind.example",
+      "birthDate": "1995-04-30",
+      "requiredFields": {
+        "National ID": true,
+        "Bank Account": true,
+        "Tax Code": true
+      },
+      "userAccount": "active",
+      "managerId": "30006"
+    },
+    {
+      "workerId": "30005",
+      "name": "Daniel Brooks",
+      "status": "Terminated",
+      "hireDate": "2017-08-01",
+      "terminationDate": "2026-11-20",
+      "title": "Customer Support Manager",
+      "department": "Customer Support",
+      "costCenter": "CC-6100",
+      "email": "daniel.brooks@northwind.example",
+      "birthDate": "1984-12-05",
+      "requiredFields": {
+        "National ID": true,
+        "Bank Account": true,
+        "Tax Code": true
+      },
+      "userAccount": "disabled"
+    },
+    {
+      "workerId": "30006",
+      "name": "Grace Kim",
+      "status": "Active",
+      "hireDate": "2018-02-19",
+      "terminationDate": null,
+      "title": "Customer Support Manager",
+      "department": "Customer Support",
+      "costCenter": "CC-6100",
+      "email": "grace.kim@northwind.example",
+      "birthDate": "1987-10-11",
+      "requiredFields": {
+        "National ID": true,
+        "Bank Account": true,
+        "Tax Code": true
+      },
+      "userAccount": "active",
+      "isManager": true
+    },
+    {
+      "workerId": "30007",
+      "name": "Vikram Nair",
+      "status": "Active",
+      "hireDate": "2026-11-02",
+      "terminationDate": null,
+      "title": "Engineering Manager",
+      "department": "Platform Engineering",
+      "costCenter": "CC-4200",
+      "email": "vikram.nair@northwind.example",
+      "birthDate": "1986-01-25",
+      "requiredFields": {
+        "National ID": true,
+        "Bank Account": true,
+        "Tax Code": true
+      },
+      "userAccount": "active",
+      "isManager": true
+    },
+    {
+      "workerId": "30008",
+      "name": "Sanjay Gupta",
+      "status": "Active",
+      "hireDate": "2025-05-05",
+      "terminationDate": null,
+      "title": "Accountant",
+      "department": "Finance",
+      "costCenter": "CC-3200",
+      "email": "sanjay.gupta@northwind.example",
+      "birthDate": "1994-03-12",
+      "requiredFields": {
+        "National ID": true,
+        "Bank Account": true,
+        "Tax Code": true
+      },
+      "userAccount": "active"
+    },
+    {
+      "workerId": "30009",
+      "name": "Sanjay Gupta",
+      "status": "Active",
+      "hireDate": "2026-11-23",
+      "terminationDate": null,
+      "title": "Accountant",
+      "department": "Finance",
+      "costCenter": "CC-3200",
+      "email": "sanjay.gupta@northwind.example",
+      "birthDate": "1994-03-12",
+      "requiredFields": {
+        "National ID": true,
+        "Bank Account": true,
+        "Tax Code": true
+      },
+      "userAccount": "active"
+    },
+    {
+      "workerId": "30010",
+      "name": "Neha Kapoor",
+      "status": "Pre-hire",
+      "hireDate": "2026-12-01",
+      "terminationDate": null,
+      "title": "Recruiter",
+      "department": "Human Resources",
+      "costCenter": "CC-2100",
+      "email": "neha.kapoor@northwind.example",
+      "birthDate": "1999-11-08",
+      "requiredFields": {
+        "National ID": true,
+        "Bank Account": false,
+        "Tax Code": true
+      },
+      "userAccount": null
+    },
+    {
+      "workerId": "30011",
+      "name": "Rahul Verma",
+      "status": "Active",
+      "hireDate": "2022-04-04",
+      "terminationDate": null,
+      "title": "Senior Software Engineer",
+      "department": "Engineering",
+      "costCenter": "CC-4100",
+      "email": "rahul.verma@northwind.example",
+      "birthDate": "1992-06-17",
+      "requiredFields": {
+        "National ID": true,
+        "Bank Account": true,
+        "Tax Code": true
+      },
+      "userAccount": "active"
+    }
+  ],
+  "integrations": [
+    {
+      "id": "INT-PAY-NH",
+      "name": "Payroll New Hire Outbound",
+      "type": "EIB",
+      "direction": "Outbound",
+      "config": {
+        "configId": "CFG-PAY-NH",
+        "populationFilter": "New Hires (last 7 days)",
+        "fieldMappings": {
+          "National_ID": "Worker.National_ID",
+          "Name": "Worker.Legal_Name",
+          "Bank": "Worker.Payment_Election"
+        },
+        "launchParameters": {
+          "As_Of_Date": "today"
+        }
+      }
+    },
+    {
+      "id": "INT-BEN",
+      "name": "Benefits Carrier Outbound",
+      "type": "Core Connector",
+      "direction": "Outbound",
+      "config": {
+        "configId": "CFG-BEN",
+        "populationFilter": "All Workers",
+        "fieldMappings": {
+          "Coverage": "Worker.Benefit_Elections",
+          "Name": "Worker.Legal_Name"
+        },
+        "launchParameters": {
+          "As_Of_Date": "today"
+        }
+      }
+    },
+    {
+      "id": "INT-FIN",
+      "name": "Finance Worker Feed",
+      "type": "EIB",
+      "direction": "Outbound",
+      "config": {
+        "configId": "CFG-FIN",
+        "populationFilter": "Active Workers",
+        "fieldMappings": {
+          "Worker_ID": "Worker.Employee_ID",
+          "Cost_Centre": "Worker.Primary_Supervisory_Organization",
+          "Department": "Worker.Primary_Supervisory_Organization"
+        },
+        "launchParameters": {
+          "As_Of_Date": "today"
+        }
+      }
+    },
+    {
+      "id": "INT-PEN",
+      "name": "Pension Provider Outbound",
+      "type": "EIB",
+      "direction": "Outbound",
+      "config": {
+        "configId": "CFG-PEN",
+        "populationFilter": "Active Workers",
+        "fieldMappings": {
+          "Worker_ID": "Worker.Employee_ID",
+          "Salary": "Worker.Total_Base_Pay"
+        },
+        "launchParameters": {
+          "As_Of_Date": "prompt"
+        }
+      }
+    },
+    {
+      "id": "INT-PAY-MASTER",
+      "name": "Payroll Master Outbound",
+      "type": "EIB",
+      "direction": "Outbound",
+      "config": {
+        "configId": "CFG-PAY-MASTER",
+        "populationFilter": "Active Workers",
+        "fieldMappings": {
+          "Worker_ID": "Worker.Employee_ID",
+          "Name": "Worker.Legal_Name",
+          "Email": "Worker.Primary_Work_Email"
+        },
+        "launchParameters": {
+          "As_Of_Date": "today"
+        }
+      }
+    },
+    {
+      "id": "INT-TIME",
+      "name": "Time Tracking Inbound",
+      "type": "Studio",
+      "direction": "Inbound",
+      "config": {
+        "configId": "CFG-TIME",
+        "populationFilter": "Hourly Workers",
+        "fieldMappings": {
+          "Hours": "Time_Entry.Hours"
+        },
+        "launchParameters": {
+          "Period": "previous day"
+        }
+      }
+    }
+  ],
+  "events": [
+    {
+      "eventId": "EVT-0991",
+      "integrationId": "INT-PAY-NH",
+      "started": "2026-11-30T23:00:00+05:30",
+      "status": "Completed",
+      "recordsProcessed": 9,
+      "recordsFailed": 0,
+      "messages": [],
+      "launchParameters": {
+        "As_Of_Date": "2026-11-30"
+      }
+    },
+    {
+      "eventId": "EVT-1001",
+      "integrationId": "INT-PAY-NH",
+      "started": "2026-12-01T23:00:00+05:30",
+      "status": "Failed",
+      "recordsProcessed": 11,
+      "recordsFailed": 1,
+      "messages": [
+        {
+          "severity": "Error",
+          "workerId": "30001",
+          "text": "Required field 'National ID' is missing for worker 30001. Record rejected."
+        }
+      ],
+      "launchParameters": {
+        "As_Of_Date": "2026-12-01"
+      }
+    },
+    {
+      "eventId": "EVT-1002",
+      "integrationId": "INT-BEN",
+      "started": "2026-12-01T21:00:00+05:30",
+      "status": "Failed",
+      "recordsProcessed": 214,
+      "recordsFailed": 1,
+      "messages": [
+        {
+          "severity": "Error",
+          "workerId": "30002",
+          "text": "Carrier rejected the file: worker 30002 has no active coverage on the effective date."
+        }
+      ],
+      "launchParameters": {
+        "As_Of_Date": "2026-12-01"
+      }
+    },
+    {
+      "eventId": "EVT-1003",
+      "integrationId": "INT-FIN",
+      "started": "2026-12-02T06:00:00+05:30",
+      "status": "Completed",
+      "recordsProcessed": 188,
+      "recordsFailed": 0,
+      "messages": [],
+      "launchParameters": {
+        "As_Of_Date": "2026-12-02"
+      },
+      "sampleOutput": [
+        {
+          "Worker_ID": "30003",
+          "Cost_Centre": "Engineering",
+          "Department": "Engineering"
+        },
+        {
+          "Worker_ID": "30001",
+          "Cost_Centre": "Finance",
+          "Department": "Finance"
+        },
+        {
+          "Worker_ID": "30011",
+          "Cost_Centre": "Engineering",
+          "Department": "Engineering"
+        }
+      ]
+    },
+    {
+      "eventId": "EVT-1006",
+      "integrationId": "INT-PEN",
+      "started": "2026-12-02T01:00:00+05:30",
+      "status": "Completed",
+      "recordsProcessed": 0,
+      "recordsFailed": 0,
+      "messages": [
+        {
+          "severity": "Warning",
+          "workerId": null,
+          "text": "No workers matched the population on As_Of_Date 2027-12-01."
+        }
+      ],
+      "launchParameters": {
+        "As_Of_Date": "2027-12-01"
+      }
+    },
+    {
+      "eventId": "EVT-0996",
+      "integrationId": "INT-PEN",
+      "started": "2026-11-01T01:00:00+05:30",
+      "status": "Completed",
+      "recordsProcessed": 186,
+      "recordsFailed": 0,
+      "messages": [],
+      "launchParameters": {
+        "As_Of_Date": "2026-11-01"
+      }
+    },
+    {
+      "eventId": "EVT-1007",
+      "integrationId": "INT-PAY-MASTER",
+      "started": "2026-12-02T04:00:00+05:30",
+      "status": "Completed with warnings",
+      "recordsProcessed": 190,
+      "recordsFailed": 0,
+      "messages": [
+        {
+          "severity": "Warning",
+          "workerId": "30009",
+          "text": "Payroll provider flagged a possible duplicate: same name and email as worker 30008."
+        }
+      ],
+      "launchParameters": {
+        "As_Of_Date": "2026-12-02"
+      }
+    },
+    {
+      "eventId": "EVT-1008",
+      "integrationId": "INT-TIME",
+      "started": "2026-12-01T02:00:00+05:30",
+      "status": "Failed",
+      "recordsProcessed": 0,
+      "recordsFailed": 0,
+      "messages": [
+        {
+          "severity": "Error",
+          "workerId": null,
+          "text": "Connection to the time-clock endpoint timed out after 300 seconds."
+        }
+      ],
+      "launchParameters": {
+        "Period": "2026-11-30"
+      }
+    },
+    {
+      "eventId": "EVT-1009",
+      "integrationId": "INT-TIME",
+      "started": "2026-12-01T03:00:00+05:30",
+      "status": "Completed",
+      "recordsProcessed": 312,
+      "recordsFailed": 0,
+      "messages": [],
+      "launchParameters": {
+        "Period": "2026-11-30"
+      }
+    }
+  ],
+  "businessProcesses": [
+    {
+      "bpId": "BP-2001",
+      "type": "Promotion",
+      "subjectId": "30004",
+      "initiated": "2026-11-24",
+      "status": "In Progress",
+      "steps": [
+        {
+          "step": "Initiate",
+          "status": "Completed",
+          "assigneeId": "30006"
+        },
+        {
+          "step": "Manager Approval",
+          "status": "Awaiting Action",
+          "assigneeId": "30005"
+        },
+        {
+          "step": "HR Review",
+          "status": "Not Started",
+          "assigneeId": "10126"
+        }
+      ]
+    },
+    {
+      "bpId": "BP-2002",
+      "type": "Hire",
+      "subjectId": "30010",
+      "initiated": "2026-11-20",
+      "status": "In Progress",
+      "steps": [
+        {
+          "step": "Initiate Hire",
+          "status": "Completed",
+          "assigneeId": "10126"
+        },
+        {
+          "step": "Enter Payment Elections",
+          "status": "Awaiting Action",
+          "assigneeId": "30010"
+        },
+        {
+          "step": "Create User Account",
+          "status": "Not Started",
+          "assigneeId": "10126"
+        }
+      ]
+    },
+    {
+      "bpId": "BP-2003",
+      "type": "Hire",
+      "subjectId": "30001",
+      "initiated": "2026-11-25",
+      "status": "Successfully Completed",
+      "steps": [
+        {
+          "step": "Initiate Hire",
+          "status": "Completed",
+          "assigneeId": "10126"
+        },
+        {
+          "step": "Create User Account",
+          "status": "Completed",
+          "assigneeId": "10126"
+        }
+      ]
+    }
+  ],
+  "securityGroups": {
+    "catalogue": [
+      {
+        "groupId": "SG-EMP",
+        "name": "Employee as Self"
+      },
+      {
+        "groupId": "SG-MGR",
+        "name": "Manager"
+      },
+      {
+        "groupId": "SG-HRP",
+        "name": "HR Partner"
+      }
+    ],
+    "memberships": {
+      "30007": [
+        "SG-EMP"
+      ],
+      "30006": [
+        "SG-EMP",
+        "SG-MGR"
+      ],
+      "30004": [
+        "SG-EMP"
+      ],
+      "30011": [
+        "SG-EMP"
+      ],
+      "10126": [
+        "SG-EMP",
+        "SG-HRP"
+      ]
+    },
+    "requires": {
+      "view team time off": "SG-MGR"
+    }
+  },
+  "directReports": {
+    "30007": [
+      "30003",
+      "30011"
+    ],
+    "30006": [
+      "30004"
+    ]
+  },
+  "absence": {
+    "30011": {
+      "plan": "Vacation",
+      "unit": "Days",
+      "balance": 4.0,
+      "rules": {
+        "accrualPerMonth": 1.5,
+        "carryoverCap": 5.0,
+        "year": "Calendar"
+      },
+      "entries": [
+        {
+          "entryId": "ABS-501",
+          "date": "2026-01-01",
+          "type": "Carryover",
+          "amount": 5.0
+        },
+        {
+          "entryId": "ABS-502",
+          "date": "2026-01-31",
+          "type": "Accrual (Jan-Nov)",
+          "amount": 16.5
+        },
+        {
+          "entryId": "ABS-503",
+          "date": "2026-05-11",
+          "type": "Time off taken",
+          "amount": -7.5
+        },
+        {
+          "entryId": "ABS-504",
+          "date": "2026-10-12",
+          "type": "Time off taken",
+          "amount": -10.0
+        }
+      ]
+    }
+  }
+}

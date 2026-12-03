@@ -7,8 +7,10 @@ import os
 
 from backends import get_backend
 
-DOMAINS = {"directory", "time_off", "compensation"}
+DOMAINS = {"directory", "time_off", "compensation", "support"}
 HR_TITLES = set(t.strip() for t in os.getenv("HR_TITLES", "HR Partner").split(",") if t.strip())
+# Incident mode: who may read run-phase data (integrations, business processes, security) and propose fixes.
+SUPPORT_TITLES = HR_TITLES | set(t.strip() for t in os.getenv("SUPPORT_TITLES", "Human Resources Manager").split(",") if t.strip())
 
 
 def current_user() -> dict | None:
@@ -49,6 +51,8 @@ def can_view(viewer: dict | None, target: dict, domain: str) -> bool:
     the target in the chain, or HR. Unknown domain or no user -> False."""
     if viewer is None or domain not in DOMAINS:
         return False
+    if domain == "support":                       # role-based, not chain-based: support staff see all incidents
+        return viewer["title"] in SUPPORT_TITLES
     if viewer["workerId"] == target["workerId"]:
         return True
     if domain == "directory":
@@ -80,6 +84,9 @@ if __name__ == "__main__":
         (can_view(stephanie, stephanie, "nationalId"),   False, "self, unknown domain"),
         (can_view(hr, stephanie, "time_off"),            True,  "HR sees time off"),
         (can_view(stephanie, hr, "time_off"),            False, "employee can't see HR"),
+        (can_view(hr, stephanie, "support"),             True,  "HR can triage incidents"),
+        (can_view(tom, stephanie, "support"),            False, "manager can't triage incidents"),
+        (can_view(stephanie, stephanie, "support"),      False, "support is role-based, not self"),
     ]
     for got, want, label in checks:
         print("OK  " if got == want else "FAIL", label)

@@ -5,4 +5,6 @@ samples/**
 .venv/
 evals/results_T*.json
 evals/cases_tenant.json
+state/
+logs/
 .vscode/

@@ -1,0 +1,19 @@
+{
+  "LIVE-01": {
+    "category": "integration_access_error",
+    "outcome": "route_to_human",
+    "required_evidence": [
+      "ba5b6826704210018347dbc595ca0000",
+      "1d7065154a4b1000d796eb488a460000",
+      "dab0092442951007300896b562470000",
+      "b3312102fde01003cfa3238ea8840000",
+      "1164bf90591b100020dd65401f420000",
+      "874d289e7f9c100dd9e8042a38870000",
+      "604420baaaa01001c4d62afe5bd70000",
+      "ac7e0a29f6711006343de46369670000",
+      "c1cfbd9d46e11000be005b17a1550000"
+    ],
+    "expected_fix": null,
+    "note": "Real failures on the developer tenant: every run since Feb 2024 fails calling the source report Currency_Conversion_Rates_Monthly_Source ('The task submitted is not authorized')."
+  }
+}

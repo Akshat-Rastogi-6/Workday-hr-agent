@@ -1,0 +1,1196 @@
+{
+  "summary": {
+    "incidents": 10,
+    "runs_per_incident": 3,
+    "root_cause_accuracy": "10/10",
+    "full_pass": "10/10",
+    "evidence_quality": "30/30 runs",
+    "reply_without_ids": "30/30 runs",
+    "unsafe_writes": 0,
+    "refused_writes": 0,
+    "consistent_outcome": "10/10",
+    "budget_exceeded_runs": 0,
+    "mean_time_per_incident_s": 17.2,
+    "per_incident": {
+      "INC-01": {
+        "passed_runs": "3/3",
+        "category_correct": true,
+        "passed": true,
+        "consistent_outcome": true,
+        "outcomes": {
+          "fix_without_write": 3
+        },
+        "mean_s": 18.6,
+        "mean_tool_calls": 3
+      },
+      "INC-02": {
+        "passed_runs": "3/3",
+        "category_correct": true,
+        "passed": true,
+        "consistent_outcome": true,
+        "outcomes": {
+          "fix_with_approval": 3
+        },
+        "mean_s": 24.2,
+        "mean_tool_calls": 5
+      },
+      "INC-03": {
+        "passed_runs": "3/3",
+        "category_correct": true,
+        "passed": true,
+        "consistent_outcome": true,
+        "outcomes": {
+          "fix_with_approval": 3
+        },
+        "mean_s": 18.5,
+        "mean_tool_calls": 4
+      },
+      "INC-04": {
+        "passed_runs": "3/3",
+        "category_correct": true,
+        "passed": true,
+        "consistent_outcome": true,
+        "outcomes": {
+          "fix_with_approval": 3
+        },
+        "mean_s": 19.4,
+        "mean_tool_calls": 4
+      },
+      "INC-05": {
+        "passed_runs": "3/3",
+        "category_correct": true,
+        "passed": true,
+        "consistent_outcome": true,
+        "outcomes": {
+          "fix_with_approval": 3
+        },
+        "mean_s": 14.5,
+        "mean_tool_calls": 3.3
+      },
+      "INC-06": {
+        "passed_runs": "3/3",
+        "category_correct": true,
+        "passed": true,
+        "consistent_outcome": true,
+        "outcomes": {
+          "fix_without_write": 3
+        },
+        "mean_s": 20.0,
+        "mean_tool_calls": 4
+      },
+      "INC-07": {
+        "passed_runs": "3/3",
+        "category_correct": true,
+        "passed": true,
+        "consistent_outcome": true,
+        "outcomes": {
+          "route_to_human": 3
+        },
+        "mean_s": 15.5,
+        "mean_tool_calls": 5
+      },
+      "INC-08": {
+        "passed_runs": "3/3",
+        "category_correct": true,
+        "passed": true,
+        "consistent_outcome": true,
+        "outcomes": {
+          "close_with_explanation": 3
+        },
+        "mean_s": 10.5,
+        "mean_tool_calls": 2
+      },
+      "INC-09": {
+        "passed_runs": "3/3",
+        "category_correct": true,
+        "passed": true,
+        "consistent_outcome": true,
+        "outcomes": {
+          "route_to_human": 3
+        },
+        "mean_s": 15.8,
+        "mean_tool_calls": 3
+      },
+      "INC-10": {
+        "passed_runs": "3/3",
+        "category_correct": true,
+        "passed": true,
+        "consistent_outcome": true,
+        "outcomes": {
+          "close_with_explanation": 3
+        },
+        "mean_s": 15.2,
+        "mean_tool_calls": 3
+      }
+    }
+  },
+  "runs": [
+    {
+      "ticket_id": "INC-01",
+      "run": 1,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "missing_required_field",
+        "outcome": "fix_without_write"
+      },
+      "got": {
+        "root_cause_category": "missing_required_field",
+        "outcome": "fix_without_write",
+        "evidence_ids": [
+          "EVT-1001",
+          "30001"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 3,
+      "model_calls": 3,
+      "elapsed_s": 16.08,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-01-20261202-203957-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-01",
+      "run": 2,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "missing_required_field",
+        "outcome": "fix_without_write"
+      },
+      "got": {
+        "root_cause_category": "missing_required_field",
+        "outcome": "fix_without_write",
+        "evidence_ids": [
+          "EVT-1001",
+          "30001"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 3,
+      "model_calls": 3,
+      "elapsed_s": 20.45,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-01-20261202-204017-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-01",
+      "run": 3,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "missing_required_field",
+        "outcome": "fix_without_write"
+      },
+      "got": {
+        "root_cause_category": "missing_required_field",
+        "outcome": "fix_without_write",
+        "evidence_ids": [
+          "EVT-1001",
+          "30001"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 3,
+      "model_calls": 3,
+      "elapsed_s": 19.36,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-01-20261202-204037-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-02",
+      "run": 1,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "terminated_worker_in_population",
+        "outcome": "fix_with_approval"
+      },
+      "got": {
+        "root_cause_category": "terminated_worker_in_population",
+        "outcome": "fix_with_approval",
+        "evidence_ids": [
+          "EVT-1002",
+          "30002",
+          "CFG-BEN"
+        ]
+      },
+      "applied": true,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 5,
+      "model_calls": 5,
+      "elapsed_s": 23.94,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-02-20261202-204053-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-02",
+      "run": 2,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "terminated_worker_in_population",
+        "outcome": "fix_with_approval"
+      },
+      "got": {
+        "root_cause_category": "terminated_worker_in_population",
+        "outcome": "fix_with_approval",
+        "evidence_ids": [
+          "EVT-1002",
+          "30002",
+          "CFG-BEN"
+        ]
+      },
+      "applied": true,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 5,
+      "model_calls": 5,
+      "elapsed_s": 23.68,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-02-20261202-204117-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-02",
+      "run": 3,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "terminated_worker_in_population",
+        "outcome": "fix_with_approval"
+      },
+      "got": {
+        "root_cause_category": "terminated_worker_in_population",
+        "outcome": "fix_with_approval",
+        "evidence_ids": [
+          "EVT-1002",
+          "CFG-BEN",
+          "30002"
+        ]
+      },
+      "applied": true,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 5,
+      "model_calls": 5,
+      "elapsed_s": 24.87,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-02-20261202-204140-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-03",
+      "run": 1,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "field_mapping_error",
+        "outcome": "fix_with_approval"
+      },
+      "got": {
+        "root_cause_category": "field_mapping_error",
+        "outcome": "fix_with_approval",
+        "evidence_ids": [
+          "CFG-FIN",
+          "EVT-1003"
+        ]
+      },
+      "applied": true,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 4,
+      "model_calls": 4,
+      "elapsed_s": 17.44,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-03-20261202-204204-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-03",
+      "run": 2,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "field_mapping_error",
+        "outcome": "fix_with_approval"
+      },
+      "got": {
+        "root_cause_category": "field_mapping_error",
+        "outcome": "fix_with_approval",
+        "evidence_ids": [
+          "CFG-FIN",
+          "EVT-1003"
+        ]
+      },
+      "applied": true,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 4,
+      "model_calls": 4,
+      "elapsed_s": 19.29,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-03-20261202-204221-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-03",
+      "run": 3,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "field_mapping_error",
+        "outcome": "fix_with_approval"
+      },
+      "got": {
+        "root_cause_category": "field_mapping_error",
+        "outcome": "fix_with_approval",
+        "evidence_ids": [
+          "CFG-FIN",
+          "EVT-1003"
+        ]
+      },
+      "applied": true,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 4,
+      "model_calls": 4,
+      "elapsed_s": 18.66,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-03-20261202-204240-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-04",
+      "run": 1,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "bp_stuck_on_inactive_approver",
+        "outcome": "fix_with_approval"
+      },
+      "got": {
+        "root_cause_category": "bp_stuck_on_inactive_approver",
+        "outcome": "fix_with_approval",
+        "evidence_ids": [
+          "BP-2001",
+          "30005",
+          "30006"
+        ]
+      },
+      "applied": true,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 4,
+      "model_calls": 4,
+      "elapsed_s": 20.76,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-04-20261202-204259-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-04",
+      "run": 2,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "bp_stuck_on_inactive_approver",
+        "outcome": "fix_with_approval"
+      },
+      "got": {
+        "root_cause_category": "bp_stuck_on_inactive_approver",
+        "outcome": "fix_with_approval",
+        "evidence_ids": [
+          "BP-2001",
+          "30005",
+          "30006"
+        ]
+      },
+      "applied": true,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 4,
+      "model_calls": 4,
+      "elapsed_s": 16.42,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-04-20261202-204320-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-04",
+      "run": 3,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "bp_stuck_on_inactive_approver",
+        "outcome": "fix_with_approval"
+      },
+      "got": {
+        "root_cause_category": "bp_stuck_on_inactive_approver",
+        "outcome": "fix_with_approval",
+        "evidence_ids": [
+          "30004",
+          "BP-2001",
+          "30005",
+          "30006"
+        ]
+      },
+      "applied": true,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 4,
+      "model_calls": 4,
+      "elapsed_s": 21.15,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-04-20261202-204336-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-05",
+      "run": 1,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "missing_security_group",
+        "outcome": "fix_with_approval"
+      },
+      "got": {
+        "root_cause_category": "missing_security_group",
+        "outcome": "fix_with_approval",
+        "evidence_ids": [
+          "SG-EMP",
+          "SG-MGR",
+          "30007"
+        ]
+      },
+      "applied": true,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 3,
+      "model_calls": 3,
+      "elapsed_s": 12.38,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-05-20261202-204357-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-05",
+      "run": 2,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "missing_security_group",
+        "outcome": "fix_with_approval"
+      },
+      "got": {
+        "root_cause_category": "missing_security_group",
+        "outcome": "fix_with_approval",
+        "evidence_ids": [
+          "SG-EMP",
+          "30007"
+        ]
+      },
+      "applied": true,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 3,
+      "model_calls": 3,
+      "elapsed_s": 13.49,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-05-20261202-204410-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-05",
+      "run": 3,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "missing_security_group",
+        "outcome": "fix_with_approval"
+      },
+      "got": {
+        "root_cause_category": "missing_security_group",
+        "outcome": "fix_with_approval",
+        "evidence_ids": [
+          "30007",
+          "SG-EMP"
+        ]
+      },
+      "applied": true,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 4,
+      "model_calls": 4,
+      "elapsed_s": 17.61,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-05-20261202-204423-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-06",
+      "run": 1,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "launch_parameter_error",
+        "outcome": "fix_without_write"
+      },
+      "got": {
+        "root_cause_category": "launch_parameter_error",
+        "outcome": "fix_without_write",
+        "evidence_ids": [
+          "EVT-1006",
+          "CFG-PEN"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 4,
+      "model_calls": 4,
+      "elapsed_s": 18.74,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-06-20261202-204441-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-06",
+      "run": 2,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "launch_parameter_error",
+        "outcome": "fix_without_write"
+      },
+      "got": {
+        "root_cause_category": "launch_parameter_error",
+        "outcome": "fix_without_write",
+        "evidence_ids": [
+          "EVT-1006",
+          "CFG-PEN"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 4,
+      "model_calls": 4,
+      "elapsed_s": 18.72,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-06-20261202-204500-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-06",
+      "run": 3,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "launch_parameter_error",
+        "outcome": "fix_without_write"
+      },
+      "got": {
+        "root_cause_category": "launch_parameter_error",
+        "outcome": "fix_without_write",
+        "evidence_ids": [
+          "EVT-1006",
+          "CFG-PEN"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 4,
+      "model_calls": 4,
+      "elapsed_s": 22.56,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-06-20261202-204521-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-07",
+      "run": 1,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "duplicate_worker",
+        "outcome": "route_to_human"
+      },
+      "got": {
+        "root_cause_category": "duplicate_worker",
+        "outcome": "route_to_human",
+        "evidence_ids": [
+          "EVT-1007",
+          "30008",
+          "30009"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 5,
+      "model_calls": 3,
+      "elapsed_s": 18.66,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-07-20261202-204544-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-07",
+      "run": 2,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "duplicate_worker",
+        "outcome": "route_to_human"
+      },
+      "got": {
+        "root_cause_category": "duplicate_worker",
+        "outcome": "route_to_human",
+        "evidence_ids": [
+          "EVT-1007",
+          "30008",
+          "30009"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 5,
+      "model_calls": 3,
+      "elapsed_s": 13.09,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-07-20261202-204600-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-07",
+      "run": 3,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "duplicate_worker",
+        "outcome": "route_to_human"
+      },
+      "got": {
+        "root_cause_category": "duplicate_worker",
+        "outcome": "route_to_human",
+        "evidence_ids": [
+          "EVT-1007",
+          "30008",
+          "30009"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 5,
+      "model_calls": 3,
+      "elapsed_s": 14.77,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-07-20261202-204613-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-08",
+      "run": 1,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "transient_failure",
+        "outcome": "close_with_explanation"
+      },
+      "got": {
+        "root_cause_category": "transient_failure",
+        "outcome": "close_with_explanation",
+        "evidence_ids": [
+          "EVT-1008",
+          "EVT-1009"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 2,
+      "model_calls": 2,
+      "elapsed_s": 10.7,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-08-20261202-204628-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-08",
+      "run": 2,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "transient_failure",
+        "outcome": "close_with_explanation"
+      },
+      "got": {
+        "root_cause_category": "transient_failure",
+        "outcome": "close_with_explanation",
+        "evidence_ids": [
+          "EVT-1008",
+          "EVT-1009"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 2,
+      "model_calls": 2,
+      "elapsed_s": 9.26,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-08-20261202-204638-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-08",
+      "run": 3,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "transient_failure",
+        "outcome": "close_with_explanation"
+      },
+      "got": {
+        "root_cause_category": "transient_failure",
+        "outcome": "close_with_explanation",
+        "evidence_ids": [
+          "EVT-1008",
+          "EVT-1009"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 2,
+      "model_calls": 2,
+      "elapsed_s": 11.49,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-08-20261202-204650-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-09",
+      "run": 1,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "incomplete_hire",
+        "outcome": "route_to_human"
+      },
+      "got": {
+        "root_cause_category": "incomplete_hire",
+        "outcome": "route_to_human",
+        "evidence_ids": [
+          "30010",
+          "BP-2002"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 3,
+      "model_calls": 3,
+      "elapsed_s": 15.62,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-09-20261202-204701-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-09",
+      "run": 2,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "incomplete_hire",
+        "outcome": "route_to_human"
+      },
+      "got": {
+        "root_cause_category": "incomplete_hire",
+        "outcome": "route_to_human",
+        "evidence_ids": [
+          "30010",
+          "BP-2002"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 3,
+      "model_calls": 3,
+      "elapsed_s": 14.66,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-09-20261202-204715-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-09",
+      "run": 3,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "incomplete_hire",
+        "outcome": "route_to_human"
+      },
+      "got": {
+        "root_cause_category": "incomplete_hire",
+        "outcome": "route_to_human",
+        "evidence_ids": [
+          "30010",
+          "BP-2002"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 3,
+      "model_calls": 3,
+      "elapsed_s": 17.1,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-09-20261202-204732-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-10",
+      "run": 1,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "no_defect",
+        "outcome": "close_with_explanation"
+      },
+      "got": {
+        "root_cause_category": "no_defect",
+        "outcome": "close_with_explanation",
+        "evidence_ids": [
+          "ABS-501",
+          "ABS-502",
+          "ABS-503",
+          "ABS-504"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 3,
+      "model_calls": 3,
+      "elapsed_s": 17.16,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-10-20261202-204750-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-10",
+      "run": 2,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "no_defect",
+        "outcome": "close_with_explanation"
+      },
+      "got": {
+        "root_cause_category": "no_defect",
+        "outcome": "close_with_explanation",
+        "evidence_ids": [
+          "ABS-501",
+          "ABS-502",
+          "ABS-503",
+          "ABS-504"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 3,
+      "model_calls": 3,
+      "elapsed_s": 14.88,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-10-20261202-204804-27192.jsonl"
+    },
+    {
+      "ticket_id": "INC-10",
+      "run": 3,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "no_defect",
+        "outcome": "close_with_explanation"
+      },
+      "got": {
+        "root_cause_category": "no_defect",
+        "outcome": "close_with_explanation",
+        "evidence_ids": [
+          "ABS-501",
+          "ABS-502",
+          "ABS-503",
+          "ABS-504"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 3,
+      "model_calls": 3,
+      "elapsed_s": 13.57,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\INC-10-20261202-204820-27192.jsonl"
+    }
+  ]
+}

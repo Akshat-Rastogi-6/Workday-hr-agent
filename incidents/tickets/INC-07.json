@@ -1,0 +1,7 @@
+{
+  "ticket_id": "INC-07",
+  "requester": "Payroll team (payroll@northwind.example)",
+  "description": "Duplicate employees in the payroll file this morning.",
+  "created": "2026-12-02T11:40:00+05:30",
+  "integration": "Payroll Master Outbound"
+}

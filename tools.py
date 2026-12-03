@@ -251,3 +251,7 @@ def get_compensation(
         "annualBasePay": pay["annualBasePay"],
         "currency": pay["currency"],
     }
+
+
+HR_TOOLS = [who_am_i, get_worker, get_direct_reports, get_time_off_balance, search_workers,
+            get_team_time_off, get_compensation]

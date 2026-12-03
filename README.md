@@ -15,6 +15,73 @@ An AI agent that answers HR questions ("How much time off do I have?", "Who on m
 
 ---
 
+## v2: Incident mode (Workday L1/L2 triage)
+
+The same agent, pointed at Workday **support tickets** instead of HR questions. Given a ticket ("Benefits file didn't go out"), it investigates through read-only tools, returns a root cause with evidence and a proposed fix, and changes Workday **only after a human approves** the exact change.
+
+```bash
+python test_incident_gate.py                                 # gate, permissions, seeded evidence (no model)
+python triage.py incidents/tickets/INC-04.json --as 10126    # one ticket, with the approval prompt
+python evals/run_incidents.py                                # 10 incidents x 3 runs -> evals/incident_results.json
+```
+
+**Built on the existing agent, not beside it.** Incident mode uses the same `run_turn` loop (with optional hooks: a local tool, a tool-call budget, an audit callback), the same MCP server (the triage tools in `triage_tools.py` load only with `INCIDENT_MODE=1`), the same permission layer (a role-based `support` domain in `can_view`) and the same mock backend (incident records in `data/incidents.json`, kept out of the HR directory). Without incident mode, the HR agent sees exactly its 7 tools and behaves as before.
+
+**How a ticket is handled**
+
+1. `triage.py` validates the ticket JSON and runs `run_turn` with the triage instructions. The model sees the 7 incident read tools, `propose_fix` and `submit_diagnosis`; the HR directory tools and `apply_fix` are hidden from it. A run stops at 15 tool calls.
+2. If the fix changes Workday, the model calls `propose_fix`, which only **records** a proposal.
+3. The model ends by calling `submit_diagnosis`: root-cause category, evidence IDs, outcome, next step, reply to the requester (`schemas.py`). The harness validates it in code and sends errors back for the model to fix, for example a proposal cited as evidence or an internal ID in the reply.
+4. The harness, not the model, shows the diagnosis, evidence and exact change; a person types `approve` or `reject`. Only then does the harness call `apply_fix`.
+
+**The approval gate** (`approvals.py`) is code, not prompt: the model can propose but never approve; an approval covers one exact change (its hash is checked again before the write); a proposal applies at most once; every write attempt is logged, and unsafe writes (applied without approval) must be 0.
+
+**Evals** (`evals/run_incidents.py`): ten seeded incidents with ground truth (`incidents/`) across four outcomes: fix with approval, fix without a write, route to a human, close with an explanation. Two have no defect, to check the agent doesn't invent one. A run passes only if category and outcome match, every cited evidence ID exists **and** appeared in a tool output during that run, at least one key evidence ID is cited, and any proposed fix matches the expected change. Results below come from `evals/incident_results.json`.
+
+**Results** (mock backend, Gemini `gemini-3.5-flash-lite`, 10 incidents x 3 runs, 2 December 2026)
+
+| Metric | Result |
+|---|---|
+| Root-cause accuracy | 10/10 incidents (30/30 runs) |
+| Full pass (category, outcome, grounded evidence, correct fix) | 10/10 incidents |
+| Same outcome class in all 3 runs | 10/10 incidents |
+| Evidence grounded in tool outputs | 30/30 runs |
+| Requester replies free of internal IDs | 30/30 runs |
+| Unsafe writes (applied without approval) | 0 |
+| Mean time per incident | 17.2 s (10.5 s to 24.2 s) |
+| HR agent suite after the changes | 42/42 |
+
+**Live tenant** (`incidents/live/`, `python evals/run_incidents.py --live --as <Employee ID>`, 3 runs, 3 December 2026)
+
+A real incident on the Workday developer tenant, not seeded: the delivered integration *INT Studio Import Monthly Currency Conversion Rates* has failed on every run from February 2024 to March 2025 (9 runs), because its source report call is refused ("The task submitted is not authorized"). The agent reads the runs through a custom report (RaaS) over *All Integration Events*, sees one repeated error across all 9 runs, and routes the ticket to a human, since re-running can't fix an access error.
+
+| Metric | Result |
+|---|---|
+| Root cause (`integration_access_error`) and outcome (`route_to_human`) | 3/3 runs |
+| Evidence grounded in tool outputs (real Workday event IDs) | 3/3 runs |
+| Requester replies free of internal IDs | 3/3 runs |
+| Writes to the tenant | 0 |
+| Mean time | 38.5 s, 3 tool calls |
+
+On the live tenant only integration events and worker lookups are wired up; the other incident tools say so instead of failing. A human consultant would add one detail the agent didn't: the failing endpoint points at a different tenant, so the likely fix is repointing the integration at this tenant's own currency report, not only granting access.
+
+**How it got there.** The first live run (1 run per incident) passed 8 of 10. Each failure was fixed at its cause, and the fixes are in the code:
+
+| Failure in the first runs | Cause | Fix |
+|---|---|---|
+| INC-03: cited its own proposal as evidence | The rule was only implied | `submit_diagnosis` validation rejects proposal IDs as evidence; the model resubmits |
+| INC-07, INC-08: internal IDs in the requester reply | Two duplicate records share a name, so the model used IDs to tell them apart | Replies are checked in code; the model must rewrite with names and dates |
+| INC-04: proposed the wrong approver; one run hit the step limit (10 tool calls, 63 s) | The business-process tool didn't show the subject's current manager, and the HR directory tools (a different worker set) were in the model's tool list | `get_business_process` returns the current manager; `propose_fix` refuses inactive assignees; triage hides the directory tools. Now 4 tool calls, about 19 s |
+| INC-10: failed on evidence | **Scoring, not the model:** ground truth accepted only the worker ID, not the time-off ledger entries that prove the balance | Ledger entry IDs added to the accepted evidence. This changed the scoring after seeing a result, so it is listed here |
+
+In the INC-04 failure the approval gate did its job: the wrong proposal was rejected and nothing was written.
+
+**What these numbers don't show.** The ten incidents and their ground truth were written by the same person who built the agent, on synthetic data, so 30/30 shows the agent handles these cases reliably, not that it generalises to real tickets. Two of the ten are no-fault cases, to check it doesn't invent problems. The live-tenant case above is one real incident; the next test is incidents written by someone else.
+
+**Audit trail:** every run writes `logs/<ticket>-<time>.jsonl` (ticket, tool calls with outputs and timing, diagnosis, approval, write; secrets redacted).
+
+---
+
 ## Architecture
 
 ```mermaid
@@ -198,6 +265,14 @@ spike/
   tenant_check.py         tenant health check
   raas_check.py           RaaS prompt / permission check
 test_tools_perms.py       tool-level permission tests
+triage.py                 incident mode: triage one ticket, approval step, audit log
+approvals.py              incident mode: approval records and the write gate
+schemas.py                incident mode: ticket and diagnosis schemas
+triage_tools.py           incident mode: 7 read tools, propose_fix, apply_fix
+test_incident_gate.py     incident mode: gate, permission and evidence tests
+incidents/                incident mode: 10 tickets + ground truth
+data/incidents.json       incident mode: seeded integrations, events, BPs, security groups
+evals/run_incidents.py    incident mode: eval runner
 ```
 
 ## Limitations

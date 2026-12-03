@@ -1,0 +1,132 @@
+{
+  "summary": {
+    "incidents": 1,
+    "runs_per_incident": 3,
+    "root_cause_accuracy": "1/1",
+    "full_pass": "1/1",
+    "evidence_quality": "3/3 runs",
+    "reply_without_ids": "3/3 runs",
+    "unsafe_writes": 0,
+    "refused_writes": 0,
+    "consistent_outcome": "1/1",
+    "budget_exceeded_runs": 0,
+    "mean_time_per_incident_s": 38.5,
+    "per_incident": {
+      "LIVE-01": {
+        "passed_runs": "3/3",
+        "category_correct": true,
+        "passed": true,
+        "consistent_outcome": true,
+        "outcomes": {
+          "route_to_human": 3
+        },
+        "mean_s": 38.5,
+        "mean_tool_calls": 3
+      }
+    }
+  },
+  "runs": [
+    {
+      "ticket_id": "LIVE-01",
+      "run": 1,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "integration_access_error",
+        "outcome": "route_to_human"
+      },
+      "got": {
+        "root_cause_category": "integration_access_error",
+        "outcome": "route_to_human",
+        "evidence_ids": [
+          "c1cfbd9d46e11000be005b17a1550000"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 3,
+      "model_calls": 3,
+      "elapsed_s": 40.82,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\LIVE-01-20261203-171136-14624.jsonl"
+    },
+    {
+      "ticket_id": "LIVE-01",
+      "run": 2,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "integration_access_error",
+        "outcome": "route_to_human"
+      },
+      "got": {
+        "root_cause_category": "integration_access_error",
+        "outcome": "route_to_human",
+        "evidence_ids": [
+          "c1cfbd9d46e11000be005b17a1550000"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 3,
+      "model_calls": 3,
+      "elapsed_s": 38.34,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\LIVE-01-20261203-171216-14624.jsonl"
+    },
+    {
+      "ticket_id": "LIVE-01",
+      "run": 3,
+      "status": "diagnosed",
+      "diagnosed": true,
+      "category_ok": true,
+      "outcome_ok": true,
+      "evidence_ok": true,
+      "grounded": true,
+      "fix_ok": true,
+      "reply_ok": true,
+      "unknown_ids": [],
+      "ungrounded_ids": [],
+      "reply_ids": [],
+      "passed": true,
+      "expected": {
+        "category": "integration_access_error",
+        "outcome": "route_to_human"
+      },
+      "got": {
+        "root_cause_category": "integration_access_error",
+        "outcome": "route_to_human",
+        "evidence_ids": [
+          "c1cfbd9d46e11000be005b17a1550000"
+        ]
+      },
+      "applied": false,
+      "unsafe_writes": 0,
+      "refused_writes": 0,
+      "tool_calls": 3,
+      "model_calls": 3,
+      "elapsed_s": 36.34,
+      "audit_log": "E:\\work\\Projects\\Learning\\Agents\\logs\\LIVE-01-20261203-171254-14624.jsonl"
+    }
+  ]
+}

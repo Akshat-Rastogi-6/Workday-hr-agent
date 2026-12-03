@@ -1,0 +1,7 @@
+{
+  "ticket_id": "INC-02",
+  "requester": "Benefits admin (benefits@northwind.example)",
+  "description": "Benefits file didn't go out to the carrier yesterday.",
+  "created": "2026-12-02T09:20:00+05:30",
+  "integration": "Benefits Carrier Outbound"
+}

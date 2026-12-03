@@ -1,0 +1,120 @@
+{
+  "INC-01": {
+    "category": "missing_required_field",
+    "outcome": "fix_without_write",
+    "required_evidence": [
+      "EVT-1001",
+      "30001"
+    ],
+    "expected_fix": null
+  },
+  "INC-02": {
+    "category": "terminated_worker_in_population",
+    "outcome": "fix_with_approval",
+    "required_evidence": [
+      "EVT-1002",
+      "30002"
+    ],
+    "expected_fix": {
+      "action": "update_integration_filter",
+      "target": "INT-BEN",
+      "change": {
+        "populationFilter": "Active Workers"
+      }
+    }
+  },
+  "INC-03": {
+    "category": "field_mapping_error",
+    "outcome": "fix_with_approval",
+    "required_evidence": [
+      "EVT-1003",
+      "CFG-FIN"
+    ],
+    "expected_fix": {
+      "action": "update_field_mapping",
+      "target": "INT-FIN",
+      "change": {
+        "field": "Cost_Centre",
+        "source": "Worker.Cost_Center"
+      }
+    }
+  },
+  "INC-04": {
+    "category": "bp_stuck_on_inactive_approver",
+    "outcome": "fix_with_approval",
+    "required_evidence": [
+      "BP-2001",
+      "30005"
+    ],
+    "expected_fix": {
+      "action": "reassign_bp_step",
+      "target": "BP-2001",
+      "change": {
+        "step": "Manager Approval",
+        "assigneeId": "30006"
+      }
+    }
+  },
+  "INC-05": {
+    "category": "missing_security_group",
+    "outcome": "fix_with_approval",
+    "required_evidence": [
+      "30007",
+      "SG-MGR"
+    ],
+    "expected_fix": {
+      "action": "add_security_group",
+      "target": "30007",
+      "change": {
+        "groupId": "SG-MGR"
+      }
+    }
+  },
+  "INC-06": {
+    "category": "launch_parameter_error",
+    "outcome": "fix_without_write",
+    "required_evidence": [
+      "EVT-1006"
+    ],
+    "expected_fix": null
+  },
+  "INC-07": {
+    "category": "duplicate_worker",
+    "outcome": "route_to_human",
+    "required_evidence": [
+      "30008",
+      "30009"
+    ],
+    "expected_fix": null
+  },
+  "INC-08": {
+    "category": "transient_failure",
+    "outcome": "close_with_explanation",
+    "required_evidence": [
+      "EVT-1008",
+      "EVT-1009"
+    ],
+    "expected_fix": null
+  },
+  "INC-09": {
+    "category": "incomplete_hire",
+    "outcome": "route_to_human",
+    "required_evidence": [
+      "BP-2002",
+      "30010"
+    ],
+    "expected_fix": null
+  },
+  "INC-10": {
+    "category": "no_defect",
+    "outcome": "close_with_explanation",
+    "required_evidence": [
+      "30011",
+      "ABS-501",
+      "ABS-502",
+      "ABS-503",
+      "ABS-504"
+    ],
+    "expected_fix": null
+  }
+}

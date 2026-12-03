@@ -1,0 +1,7 @@
+{
+  "ticket_id": "INC-08",
+  "requester": "Ops (ops@northwind.example)",
+  "description": "Time tracking integration timed out.",
+  "created": "2026-12-02T12:00:00+05:30",
+  "integration": "Time Tracking Inbound"
+}
