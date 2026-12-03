@@ -2,6 +2,7 @@
 
     python evals/run_incidents.py                 # 10 incidents x 3 runs, mock backend
     python evals/run_incidents.py --runs 1 --only INC-04 INC-08
+    python evals/run_incidents.py --live --as <your Employee ID>      # live-tenant tickets (incidents/live/)
 
 Each run gets a fresh MCP server (fresh mock data) and its own approval store. The
 approver is a policy, not a person: it approves a proposal only if it matches the
@@ -37,7 +38,7 @@ from schemas import INTERNAL_ID                            # noqa: E402
 
 TICKETS = ROOT / "incidents" / "tickets"
 TRUTH = json.loads((ROOT / "incidents" / "ground_truth.json").read_text(encoding="utf-8"))
-KNOWN_IDS = MockBackend().known_ids()
+KNOWN_IDS: set | None = MockBackend().known_ids()     # None in --live mode: grounding is still checked
 
 
 def fix_matches(proposal: dict | None, expected: dict | None) -> bool:
@@ -58,7 +59,7 @@ def score(result: dict, truth: dict) -> dict:
     d = result.get("diagnosis") or {}
     cited = d.get("evidence_ids", [])
     seen_text = " ".join(c.get("output", "") for c in result.get("calls", []))
-    unknown = [i for i in cited if i not in KNOWN_IDS]
+    unknown = [i for i in cited if i not in KNOWN_IDS] if KNOWN_IDS is not None else []
     ungrounded = [i for i in cited if i not in seen_text]
     key_cited = [i for i in truth["required_evidence"] if i in cited]
     reply_ids = INTERNAL_ID.findall(d.get("reply_to_requester", ""))
@@ -144,10 +145,19 @@ async def main(argv=None):
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--only", nargs="*", help="ticket IDs to run, e.g. INC-04 INC-08")
     parser.add_argument("--as", dest="user", default="10126", help="support consultant workerId (default HR Partner 10126)")
-    parser.add_argument("--out", default=str(ROOT / "evals" / "incident_results.json"))
+    parser.add_argument("--out", default=None)
+    parser.add_argument("--live", action="store_true", help="run incidents/live/ against the tenant")
     args = parser.parse_args(argv)
 
-    paths = sorted(TICKETS.glob("INC-*.json"))
+    global TICKETS, TRUTH, KNOWN_IDS
+    if args.live:
+        os.environ["WORKDAY_BACKEND"] = "tenant"
+        TICKETS = ROOT / "incidents" / "live"
+        TRUTH = json.loads((TICKETS / "ground_truth.json").read_text(encoding="utf-8"))
+        KNOWN_IDS = None
+    args.out = args.out or str(ROOT / "evals" / ("incident_results_live.json" if args.live else "incident_results.json"))
+
+    paths = sorted(p for p in TICKETS.glob("*.json") if p.stem in TRUTH)
     if args.only:
         paths = [p for p in paths if p.stem in args.only]
     store_dir = ROOT / "state" / f"eval-{time.strftime('%Y%m%d-%H%M%S')}"

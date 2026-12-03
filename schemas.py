@@ -22,6 +22,7 @@ RootCause = Literal[
     "incomplete_hire",                 # a hire process was never finished
     "no_defect",                       # the system behaves as configured
     "insufficient_information",        # the ticket is too vague to investigate
+    "integration_access_error",        # an integration is refused access to a system, report or endpoint it calls
 ]
 
 Outcome = Literal[
@@ -32,7 +33,7 @@ Outcome = Literal[
     "needs_clarification",     # ask the requester one question
 ]
 
-INTERNAL_ID = re.compile(r"\b(?:EVT|CFG|BP|SG|ABS|PRP|INT)-[\w-]+|\b\d{5}\b")
+INTERNAL_ID = re.compile(r"\b(?:EVT|CFG|BP|SG|ABS|PRP|INT)-[\w-]+|\b\d{5}\b|\b[0-9a-f]{32}\b")
 
 
 class Ticket(BaseModel):

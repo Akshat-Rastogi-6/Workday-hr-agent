@@ -10,6 +10,7 @@ response. Read tools never change anything. propose_fix only records a proposal;
 apply_fix goes through the approval gate in approvals.py. server.py registers these only
 when INCIDENT_MODE=1 (set by triage.py), so the HR agent's tool list is unchanged.
 """
+from collections import Counter
 from typing import Annotated, Literal
 
 from pydantic import Field
@@ -37,6 +38,15 @@ def _support_viewer():
     if not hasattr(B, "integration_events"):
         return {"error": "Incident tools are only available with the mock backend for now."}
     return viewer
+
+
+def _unsupported(*methods: str) -> dict | None:
+    """Live tenant: only integration events and worker lookups are wired up so far."""
+    missing = [m for m in methods if not hasattr(B, m)]
+    if missing:
+        return {"error": "Not available on the live tenant yet. Available there: get_integration_events "
+                         "and get_worker_record."}
+    return None
 
 
 def _one_integration(query: str) -> dict:
@@ -88,13 +98,26 @@ def get_integration_events(
     integ = _one_integration(integration)
     if "error" in integ:
         return integ
-    events = B.integration_events(integ["integrationId"], EVENT_LIMIT)
-    return {
+    every = B.integration_events(integ["integrationId"], 1000)
+    events = every[:EVENT_LIMIT]
+    failed = [e for e in every if e.get("status") and e["status"] != "Completed"]
+    out = {
         "integration": integ,
+        "summary": {                                  # counted in code, so the model doesn't have to
+            "runsFound": len(every),
+            "byStatus": dict(Counter(e.get("status") for e in every)),
+            "firstRun": min((e["started"] for e in every if e.get("started")), default=None),
+            "lastRun": max((e["started"] for e in every if e.get("started")), default=None),
+            "distinctErrorMessages": len({m["text"] for e in failed for m in e.get("messages", [])}),
+            "eventsShown": len(events),
+        },
         "events": [{k: e[k] for k in ("eventId", "started", "status", "recordsProcessed", "recordsFailed",
                                        "messages", "launchParameters", "sampleOutput") if k in e}
                    for e in events],
     }
+    if getattr(B, "INTEGRATION_EVENTS_FAILURES_ONLY", False):
+        out["note"] = "This source lists failed runs only; successful runs are not included."
+    return out
 
 
 @_source_denials
@@ -107,6 +130,8 @@ def get_integration_config(
     viewer = _support_viewer()
     if "error" in viewer:
         return viewer
+    if (u := _unsupported("integration_config")):
+        return u
     integ = _one_integration(integration)
     if "error" in integ:
         return integ
@@ -157,6 +182,8 @@ def get_business_process(
     viewer = _support_viewer()
     if "error" in viewer:
         return viewer
+    if (u := _unsupported("business_processes")):
+        return u
     key = worker_or_bp.strip()
     if not key.upper().startswith("BP-"):
         w = _one_worker(key)
@@ -188,6 +215,8 @@ def get_security_groups(
     viewer = _support_viewer()
     if "error" in viewer:
         return viewer
+    if (u := _unsupported("security_groups")):
+        return u
     w = _one_worker(worker)
     if "error" in w:
         return w
@@ -204,6 +233,8 @@ def find_duplicate_workers() -> dict:
     viewer = _support_viewer()
     if "error" in viewer:
         return viewer
+    if (u := _unsupported("duplicate_workers")):
+        return u
     groups = B.duplicate_workers()
     return {"count": len(groups), "groups": [
         [{"workerId": w["workerId"], "name": w["name"], "birthDate": w["birthDate"], "email": w["email"],
@@ -220,6 +251,8 @@ def get_time_off_history(
     viewer = _support_viewer()
     if "error" in viewer:
         return viewer
+    if (u := _unsupported("absence_history")):
+        return u
     w = _one_worker(worker)
     if "error" in w:
         return w
@@ -254,6 +287,8 @@ def propose_fix(
     viewer = _support_viewer()
     if "error" in viewer:
         return viewer
+    if (u := _unsupported("known_ids")):
+        return u
     change = {k: v for k, v in {"populationFilter": population_filter, "field": field, "source": source,
                                 "step": step, "assigneeId": assignee_id, "groupId": group_id}.items()
               if v is not None}
@@ -285,6 +320,8 @@ def apply_fix(
     viewer = _support_viewer()
     if "error" in viewer:
         return viewer
+    if (u := _unsupported("apply_change")):
+        return u
     try:
         rec = approvals.gated_apply(B, proposal_id)
     except approvals.NotApproved as e:

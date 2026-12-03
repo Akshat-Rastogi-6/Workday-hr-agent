@@ -1,7 +1,9 @@
 """Workday tenant backend. Translates Workday REST/RaaS responses into the shared shapes.
 Read-only by construction: the HTTP client refuses anything but GET."""
 import os
+import re
 import time
+from datetime import datetime
 from pathlib import Path
 
 import requests
@@ -150,6 +152,98 @@ class WorkdayBackend:
             raise PermissionDenied("pay not visible")           # field security hid it; never report 0
         return {"annualBasePay": float(amount),
                 "currency": rows[0].get("Total_Base_Pay_Annualized_-_Currency", "")}
+
+    # ================================================================ incident mode (live tenant)
+    # Integration events come from a custom report (RaaS) over "All Integration Events",
+    # filtered to failed runs: WD_RAAS_INT_EVENTS_URL. The report has no reliable date
+    # column, so each run's time is read from the timestamp that starts its background
+    # process message. Only the methods the live case needs are implemented; the incident
+    # tools report anything else as not available on the live tenant.
+    INTEGRATION_EVENTS_FAILURES_ONLY = True
+    _EVENTS_TTL = 300
+
+    def _event_rows(self) -> list[dict]:
+        cached = getattr(self, "_events_cache", None)
+        if cached and time.time() - cached[0] < self._EVENTS_TTL:
+            return cached[1]
+        url = os.getenv("WD_RAAS_INT_EVENTS_URL")
+        if not url:
+            raise RuntimeError("WD_RAAS_INT_EVENTS_URL is not set in .env")
+        body = self._c.get(url, format="json") or {}
+        rows = [r for r in (_parse_event_row(raw) for raw in body.get("Report_Entry", [])) if r]
+        self._events_cache = (time.time(), rows)
+        return rows
+
+    def find_integrations(self, query: str) -> list[dict]:
+        q = str(query).strip().lower()
+        names = sorted({r["integration"] for r in self._event_rows() if q in r["integration"].lower()})
+        exact = [n for n in names if n.lower() == q]
+        return [{"integrationId": n, "name": n, "type": "Integration System", "direction": None}
+                for n in (exact or names)]
+
+    def integration_events(self, integration_id: str, limit: int = 5) -> list[dict]:
+        rows = [r for r in self._event_rows() if r["integration"] == integration_id]
+        rows.sort(key=lambda r: r["started"] or "", reverse=True)
+        return [{"eventId": r["eventId"], "started": r["started"], "status": r["status"],
+                 "messages": r["messages"]} for r in rows[:limit]]
+
+    def worker_records(self, query: str) -> list[dict]:
+        return [{"workerId": w["workerId"], "name": w["name"], "status": None, "title": w["title"],
+                 "department": w["department"], "managerId": w["managerId"], "requiredFields": {}}
+                for w in self.find_workers(query) if w]
+
+
+# ---------------------------------------------------------------- RaaS row parsing (incident mode)
+
+_STAMP = re.compile(r"(\d{2}/\d{2}/\d{4}), (\d{1,2}:\d{2}:\d{2})(?:\.\d+)? (AM|PM)(?: (\w+) -)?")
+_SENSITIVE = re.compile(r"\s*Details: MSG_SENSITIVE:[0-9a-f-]+")
+
+
+def _walk(obj, path=""):
+    """Yield (key path, value) for every scalar in a RaaS row, however Workday nested it."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from _walk(v, f"{path}/{k}")
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from _walk(v, path)
+    else:
+        yield path.lower(), obj
+
+
+def _clean_message(text: str) -> str:
+    text = _SENSITIVE.sub("", _STAMP.sub("", text, count=1)).lstrip(" -")
+    text = text.split(" Root Cause:")[0]                     # the rest repeats the same error
+    return re.sub(r"\s+", " ", text).strip()[:500]
+
+
+def _parse_event_row(raw: dict) -> dict | None:
+    """Map one row of the integration-events report to {eventId, integration, status, started, messages}.
+    Tolerant of how column aliases are spelled (Workday_ID / workdayID, nested Messages groups)."""
+    fields = list(_walk(raw))
+    pick = lambda *keys: next((v for k, v in fields if v not in (None, "") and any(x in k for x in keys)), None)
+    integration = pick("integration_system", "integrationsystem")
+    if not integration:
+        return None
+    event_id = pick("workday_id", "workdayid", "/wid", "referenceid", "/id")
+    status = pick("event_status", "status")
+    texts = [str(v) for k, v in fields if "message" in k and isinstance(v, str) and v.strip()]
+    started, severity = None, None
+    for t in texts:
+        m = _STAMP.search(t)
+        if m:
+            started = datetime.strptime(f"{m[1]} {m[2]} {m[3]}", "%m/%d/%Y %I:%M:%S %p").isoformat()
+            severity = m[4]
+            break
+    seen, messages = set(), []
+    for t in texts:
+        c = _clean_message(t)
+        if c and c not in seen:
+            seen.add(c)
+            messages.append(c)
+    return {"eventId": str(event_id) if event_id else None, "integration": str(integration),
+            "status": str(status) if status else None, "started": started,
+            "messages": [{"severity": severity or "Error", "workerId": None, "text": m} for m in messages[:1]]}
 
 
 if __name__ == "__main__":

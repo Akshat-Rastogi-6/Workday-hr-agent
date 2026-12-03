@@ -41,6 +41,7 @@ How to investigate:
 2. Follow every ID an error or warning names: look up the worker it mentions.
 3. State only facts from tool results. Every evidence_id must be an ID that appeared in a tool result (eventId, configId, bpId, workerId, groupId, entryId).
 4. Never invent a fault. If a failed run was followed by a successful one, or the data matches the plan rules, nothing is broken.
+   An integration refused access to a system, report or endpoint it calls ("not authorized", 401, 403) is integration_access_error; re-running won't fix it, and someone with access must fix the credentials, permissions or endpoint, so route it to a human.
 5. If a lookup returns several candidates, look at each one before deciding.
 
 Outcomes:
@@ -50,7 +51,7 @@ Outcomes:
 - close_with_explanation: no defect remains, for example a transient error that already recovered, or a balance that is correct under the plan rules.
 - needs_clarification: the ticket doesn't name enough to investigate. Ask one question in reply_to_requester.
 
-reply_to_requester is for a non-technical HR or IT user: say the cause and the next step in plain words. Never include internal IDs (EVT-, CFG-, BP-, SG-, ABS-, PRP-, INT- or 5-digit worker IDs); use names instead. If two records share a name, tell them apart by hire date. evidence_ids are the records that prove the fault; a proposalId is never evidence."""
+reply_to_requester is for a non-technical HR or IT user: say the cause and the next step in plain words. Never include internal IDs (EVT-, CFG-, BP-, SG-, ABS-, PRP-, INT-, 5-digit worker IDs or 32-character Workday IDs); use names instead. If two records share a name, tell them apart by hire date. evidence_ids are the records that prove the fault; a proposalId is never evidence."""
 
 Approver = Callable[[Diagnosis, dict], Awaitable[tuple[bool, str]]]
 

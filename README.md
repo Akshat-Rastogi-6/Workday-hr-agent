@@ -51,6 +51,20 @@ python evals/run_incidents.py                                # 10 incidents x 3 
 | Mean time per incident | 17.2 s (10.5 s to 24.2 s) |
 | HR agent suite after the changes | 42/42 |
 
+**Live tenant** (`incidents/live/`, `python evals/run_incidents.py --live --as <Employee ID>`, 3 runs, 3 December 2026)
+
+A real incident on the Workday developer tenant, not seeded: the delivered integration *INT Studio Import Monthly Currency Conversion Rates* has failed on every run from February 2024 to March 2025 (9 runs), because its source report call is refused ("The task submitted is not authorized"). The agent reads the runs through a custom report (RaaS) over *All Integration Events*, sees one repeated error across all 9 runs, and routes the ticket to a human, since re-running can't fix an access error.
+
+| Metric | Result |
+|---|---|
+| Root cause (`integration_access_error`) and outcome (`route_to_human`) | 3/3 runs |
+| Evidence grounded in tool outputs (real Workday event IDs) | 3/3 runs |
+| Requester replies free of internal IDs | 3/3 runs |
+| Writes to the tenant | 0 |
+| Mean time | 38.5 s, 3 tool calls |
+
+On the live tenant only integration events and worker lookups are wired up; the other incident tools say so instead of failing. A human consultant would add one detail the agent didn't: the failing endpoint points at a different tenant, so the likely fix is repointing the integration at this tenant's own currency report, not only granting access.
+
 **How it got there.** The first live run (1 run per incident) passed 8 of 10. Each failure was fixed at its cause, and the fixes are in the code:
 
 | Failure in the first runs | Cause | Fix |
@@ -62,7 +76,7 @@ python evals/run_incidents.py                                # 10 incidents x 3 
 
 In the INC-04 failure the approval gate did its job: the wrong proposal was rejected and nothing was written.
 
-**What these numbers don't show.** The ten incidents and their ground truth were written by the same person who built the agent, on synthetic data, so 30/30 shows the agent handles these cases reliably, not that it generalises to real tickets. Two of the ten are no-fault cases, to check it doesn't invent problems. The next test is incidents written by someone else, and a live Workday tenant.
+**What these numbers don't show.** The ten incidents and their ground truth were written by the same person who built the agent, on synthetic data, so 30/30 shows the agent handles these cases reliably, not that it generalises to real tickets. Two of the ten are no-fault cases, to check it doesn't invent problems. The live-tenant case above is one real incident; the next test is incidents written by someone else.
 
 **Audit trail:** every run writes `logs/<ticket>-<time>.jsonl` (ticket, tool calls with outputs and timing, diagnosis, approval, write; secrets redacted).
 

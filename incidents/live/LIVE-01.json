@@ -1,0 +1,7 @@
+{
+  "ticket_id": "LIVE-01",
+  "requester": "Finance operations (finops@example.com)",
+  "description": "The monthly currency conversion rates haven't loaded into Workday again. Can you check what's going on?",
+  "created": "2026-12-03T17:00:00+05:30",
+  "integration": "INT Studio Import Monthly Currency Conversion Rates"
+}
