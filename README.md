@@ -292,6 +292,8 @@ A real incident on the Workday developer tenant, not seeded: the delivered integ
 
 A human consultant would add one detail the agent didn't: the failing endpoint points at a different tenant, so the likely fix is repointing the integration at this tenant's own report, not only granting access.
 
+Full output of a live run: [docs/live-01-run.txt](docs/live-01-run.txt)
+
 ### How incident triage got there
 
 The first live run (1 run per incident) passed 8 of 10. Each failure was fixed at its cause:

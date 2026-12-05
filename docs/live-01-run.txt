@@ -1,0 +1,20 @@
+Signed in as Logan McNeil (21001). Triage LIVE-01: The monthly currency conversion rates haven't loaded into Workday again. Can you check what's going on?
+
+[1] get_integration_events({"integration": "INT Studio Import Monthly Currency Conversion Rates"}) -> {
+  "integration": {
+    "integrationId": "INT Studio Import Monthly Currency Conversion Rates",
+    "name": "INT Studio Import Monthly Curr
+[2] get_integration_config({"integration": "INT Studio Import Monthly Currency Conversion Rates"}) -> {
+  "error": "Not available on the live tenant yet. Available there: get_integration_events and get_worker_record."
+}
+[3] submit_diagnosis({"confidence": "high", "evidence_ids": ["c1cfbd9d46e11000be005b17a1550000"], "outcome": "route_to_human", "proposed_acti) -> {"status": "recorded"}
+
+STATUS: diagnosed  (3 model calls, 3 tool calls, 37.14s)
+ROOT CAUSE: integration_access_error  ->  OUTCOME: route_to_human
+EVIDENCE:   c1cfbd9d46e11000be005b17a1550000
+NEXT STEP:  Route the ticket to the integration support team to check and update the integration's credentials and permissions for accessing the Custom Report endpoint.
+
+REPLY TO REQUESTER:
+The monthly currency conversion rates integration failed because it is not authorized to access the report endpoint. We have routed this issue to the technical support team to update the necessary permissions and credentials.
+
+Audit log: E:\work\Projects\Learning\Agents\logs\LIVE-01-20261205-203810-19352.jsonl
