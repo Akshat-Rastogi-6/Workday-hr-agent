@@ -9,12 +9,12 @@ Signed in as Logan McNeil (21001). Triage LIVE-01: The monthly currency conversi
 }
 [3] submit_diagnosis({"confidence": "high", "evidence_ids": ["c1cfbd9d46e11000be005b17a1550000"], "outcome": "route_to_human", "proposed_acti) -> {"status": "recorded"}
 
-STATUS: diagnosed  (3 model calls, 3 tool calls, 37.14s)
+STATUS: diagnosed  (3 model calls, 3 tool calls, 31.27s)
 ROOT CAUSE: integration_access_error  ->  OUTCOME: route_to_human
 EVIDENCE:   c1cfbd9d46e11000be005b17a1550000
-NEXT STEP:  Route the ticket to the integration support team to check and update the integration's credentials and permissions for accessing the Custom Report endpoint.
+NEXT STEP:  Check and update the integration system user's permissions and credentials to authorize access to the custom report endpoint.
 
 REPLY TO REQUESTER:
-The monthly currency conversion rates integration failed because it is not authorized to access the report endpoint. We have routed this issue to the technical support team to update the necessary permissions and credentials.
+The monthly currency conversion rates integration failed because the integration system user is not authorized to access the custom report endpoint. We have routed this issue to a human administrator to update the necessary permissions and credentials.
 
-Audit log: E:\work\Projects\Learning\Agents\logs\LIVE-01-20261205-203810-19352.jsonl
+Audit log: E:\work\Projects\Learning\Agents\logs\LIVE-01-20261211-100303-30432.jsonl

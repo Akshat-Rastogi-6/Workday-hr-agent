@@ -1,0 +1,6 @@
+.env
+.git
+state/
+logs/
+__pycache__/
+.vscode/

@@ -217,6 +217,8 @@ async def run_turn(mcp_client, tool_declarations, question, previous_interaction
         "model_calls": model_calls,
     }
 
+
+# this is the main agent code starting point.
 async def main():
     parser = argparse.ArgumentParser(description="HR agent")
     parser.add_argument("--as", dest="user", required=True,
