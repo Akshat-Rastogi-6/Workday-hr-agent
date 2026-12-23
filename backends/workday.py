@@ -39,7 +39,7 @@ class _Client:
         self._expires = time.time() + float(body.get("expires_in", 900))
         return self._token
 
-    def get(self, url: str, method: str = "GET", **params) -> dict | None:
+    def get(self, url: str, method: str = "GET",_retired: bool = False, **params) -> dict | None:
         if method != "GET":
             raise RuntimeError(f"Refusing {method}: this backend is read-only.")
         r = requests.get(url, params=params,
@@ -48,6 +48,9 @@ class _Client:
             raise PermissionDenied(r.text[:200])
         if r.status_code == 404:
             return None
+        if r.status_code == 401 and not _retired: 
+            self._token = None
+            return self.get(url, method, _retired=True, **params)
         if r.status_code == 500 and "not authorized" in r.text.lower():
             raise PermissionDenied(r.text[:200])
         if not r.ok:

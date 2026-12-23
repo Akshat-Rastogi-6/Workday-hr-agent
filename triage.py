@@ -99,7 +99,7 @@ def load_ticket(path: str | Path) -> Ticket:
 def server_params(user_id: str) -> StdioServerParameters:
     """server.py with INCIDENT_MODE=1: the HR tools plus the incident tools."""
     env = {"WORKDAY_USER": user_id, "WORKDAY_BACKEND": os.getenv("WORKDAY_BACKEND", "mock"), "INCIDENT_MODE": "1"}
-    for key in ("APPROVALS_FILE", "HR_TITLES", "SUPPORT_TITLES"):
+    for key in ("APPROVALS_FILE", "APPROVALS_DB_URL", "HR_TITLES", "SUPPORT_TITLES"):
         if os.getenv(key):
             env[key] = os.environ[key]
     return StdioServerParameters(command=sys.executable, args=[str(HERE / "server.py")], cwd=str(HERE), env=env)
